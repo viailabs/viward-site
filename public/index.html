@@ -25,7 +25,6 @@
         <a href="/docs/">SDK Docs</a>
         <a href="/spec/">Mobile I0 Spec</a>
         <a href="/nonprofit/">Nonprofits</a>
-        <a href="https://vi8.app" class="hide-sm" target="_blank" rel="noopener">vi8</a>
         <a href="mailto:info@viai.ai" class="btn btn-secondary">Contact VI AI Inc.</a>
       </nav>
     </div>
@@ -85,9 +84,9 @@
           <p>Structurally blocks silent remote fallback when local models are unavailable and emits redacted audit telemetry guaranteed free of raw prompts or canary secrets.</p>
         </article>
         <article class="card">
-          <span class="card-tag">PRODUCTION PROVEN</span>
-          <h3>Powering vi8 Across iOS &amp; Android</h3>
-          <p>Production-validated inside <a href="https://vi8.app" target="_blank" rel="noopener">vi8</a> (by VI AI for Good Foundation) for signed over-the-air Vitals prompt delivery, policy mediation, and local guardrails.</p>
+          <span class="card-tag">INFRASTRUCTURE ONLY</span>
+          <h3>Drop-In Mobile Harness SDK</h3>
+          <p>VI AI Inc. builds harness &amp; control-plane infrastructure—not consumer applications. Embed ViWard cleanly into any iOS, watchOS, or Android codebase via SwiftPM or Gradle.</p>
         </article>
       </div>
     </section>
@@ -118,7 +117,7 @@ let pkg = try verifier.decryptPackage(
 
 let decision = try policyEngine.evaluate(
     PolicyRequest(action: "prompt.execute",
-                  resource: "vi8.prompt.summary.daily")
+                  resource: "agent.prompt.reply.default")
 )</code></pre>
         </div>
 
@@ -140,7 +139,7 @@ val pkg = verifier.decryptPackage(
 
 val decision = policyEngine.evaluate(
     PolicyRequest(action = "prompt.execute",
-                  resource = "vi8.prompt.summary.daily")
+                  resource = "agent.prompt.reply.default")
 )</code></pre>
         </div>
       </div>
@@ -175,7 +174,6 @@ val decision = policyEngine.evaluate(
           <a href="/nonprofit/">viward.org (Nonprofits)</a>
           <a href="/spec/">Mobile I0 Spec</a>
           <a href="https://viai.ai" target="_blank" rel="noopener">VI AI Inc.</a>
-          <a href="https://vi8.app" target="_blank" rel="noopener">vi8.app</a>
           <a href="mailto:info@viai.ai">info@viai.ai</a>
         </div>
       </div>
