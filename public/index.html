@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ViWard — On-Device AI Control Plane &amp; Mobile Harness SDK | VI AI Inc.</title>
+  <meta name="description" content="ViWard is VI AI Inc.'s Mobile Embedded SDK (iOS Swift &amp; Android Kotlin) for on-device AI policy enforcement, 4-layer guardrails, prompt contracts, and cryptographically signed local OTA bundles." />
+  <link rel="canonical" href="https://viward.com/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:title" content="ViWard — On-Device AI Control Plane &amp; Mobile Harness SDK" />
+  <meta property="og:description" content="Deterministic policy, 4-layer guardrails, prompt contracts, and ECDSA P-256 + AES-256-GCM supply-chain verification for iOS and Android AI apps." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://viward.com/" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="ViWard" />
+        <span>ViWard<span class="brand-tm">™</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="active">Overview</a>
+        <a href="/docs/">SDK Docs</a>
+        <a href="/spec/">Mobile I0 Spec</a>
+        <a href="https://vi8.app" class="hide-sm" target="_blank" rel="noopener">vi8 Reference App</a>
+        <a href="mailto:contact@viailabs.com" class="btn btn-secondary">Contact VI AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="pill">Mobile Embedded SDK · Profile I0 · Swift &amp; Kotlin</div>
+      <h1><span class="gradient-text">Deterministic Governance</span> for On-Device Mobile AI</h1>
+      <p class="lead">
+        <strong>ViWard</strong> is VI AI Inc.’s cross-platform on-device AI harness SDK. Ship cryptographically signed
+        prompt &amp; guardrail updates, fail-closed policy enforcement, and local-only runtime guarantees across iOS, watchOS, and Android.
+      </p>
+      <div class="cta-row">
+        <a href="/docs/" class="btn btn-primary">Read SDK Quickstart</a>
+        <a href="/spec/" class="btn btn-secondary">Inspect Mobile I0 Spec</a>
+      </div>
+      <div class="stat-strip">
+        <span><strong>Zero Cloud Fallback</strong> (NET-01)</span>
+        <span><strong>ECDSA P-256 + AES-256-GCM AAD</strong> (SUP-01)</span>
+        <span><strong>Deny-Overrides Policy</strong> (POL-01..03)</span>
+        <span><strong>100% Swift / Kotlin Conformance Parity</strong></span>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Core Primitives</div>
+        <h2>Five Verifiable Building Blocks. One Conformance Suite.</h2>
+        <p>Every ViWard primitive is defined by a shared cross-platform JSON fixture suite tested identically on SwiftPM (iOS / watchOS / macOS) and Kotlin/JVM (Android).</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">SUP-01A..E</span>
+          <h3>Signed Local Supply Chain</h3>
+          <p>Verifies ECDSA P-256 (DER &amp; P1363) manifest signatures, AES-256-GCM encrypted <code>VIWE</code>/<code>VI8E</code> envelopes bound with package-type AAD, SHA-256 digests, and SemVer anti-downgrade rules.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">POL-01 · POL-02 · POL-03</span>
+          <h3>Deterministic Policy Engine</h3>
+          <p>Default-deny, deny-overrides evaluator that always fails closed on missing, schema-invalid, or expired policies—returning typed <code>ViWardError</code> codes before any model runs.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">GRD-01..04</span>
+          <h3>4-Layer Guardrail Pipeline</h3>
+          <p>Unicode hygiene and control-token neutralization, prompt-injection XML fencing, compassionate crisis &amp; medical boundary detection, plus an optional on-device ML classifier hook.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">CONTRACT</span>
+          <h3>Typed Prompt Registry</h3>
+          <p>Enforces required <code>{{variable}}</code> contracts and versioned prompt resolution so malformed OTA content edits can never silently degrade on-device inference.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">NET-01 · PRIV-01</span>
+          <h3>Local-Only Gate &amp; Redacted Audit</h3>
+          <p>Structurally blocks silent remote fallback when local models are unavailable and emits redacted audit telemetry guaranteed free of raw prompts or canary secrets.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">PRODUCTION PROVEN</span>
+          <h3>Powering vi8 Across iOS &amp; Android</h3>
+          <p>Production-validated inside <a href="https://vi8.app" target="_blank" rel="noopener">vi8</a> (by VI AI for Good Foundation) for signed over-the-air Vitals prompt delivery, policy mediation, and local guardrails.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Cross-Platform Parity</div>
+        <h2>Native Swift &amp; Kotlin APIs</h2>
+        <p>Zero WebView wrappers, zero heavy C++ bridges required in the core SDK—pure Apple CryptoKit on iOS/watchOS and standard JCA on Android API 26+.</p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <p style="margin-bottom:10px;color:var(--accent-bright);font-weight:600;font-family:var(--mono);font-size:0.86rem;">Swift · iOS 17+ / watchOS 10+ / macOS 14+</p>
+<pre><code>import ViWard
+
+let verifier = SignedArtifactVerifier()
+try verifier.verifySignature(
+    payload: manifestBytes,
+    signature: sigData,
+    publicKeyX963: pinnedPublicKey
+)
+let pkg = try verifier.decryptPackage(
+    encryptedBlob,
+    packageType: "prompts",
+    aesKey: aes256Key
+)
+
+let decision = try policyEngine.evaluate(
+    PolicyRequest(action: "prompt.execute",
+                  resource: "vi8.prompt.summary.daily")
+)</code></pre>
+        </div>
+
+        <div>
+          <p style="margin-bottom:10px;color:var(--cyan);font-weight:600;font-family:var(--mono);font-size:0.86rem;">Kotlin · Android API 26+ / JVM 17+</p>
+<pre><code>import com.viaiinc.viward.*
+
+val verifier = SignedArtifactVerifier()
+verifier.verifySignature(
+    payload = manifestBytes,
+    signatureBytes = sigBytes,
+    publicKeySpkiDer = pinnedSpkiKey
+)
+val pkg = verifier.decryptPackage(
+    blob = encryptedBlob,
+    packageType = "prompts",
+    aesKey = aes256Key
+)
+
+val decision = policyEngine.evaluate(
+    PolicyRequest(action = "prompt.execute",
+                  resource = "vi8.prompt.summary.daily")
+)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="boundary-box">
+        <div class="section-eyebrow">Security Claim Boundary (Mobile I0)</div>
+        <h3>Engineering Honesty by Design</h3>
+        <p>
+          The <strong>ViWard Mobile SDK (Profile I0)</strong> enables on-device model inference orchestration, cryptographically signed artifact verification,
+          deterministic policy evaluation, and application-integrated guardrails. Because it executes inside the integrating application's process and security context,
+          it <strong>does not</strong> isolate data or operations from a malicious or compromised host application and <strong>does not</strong> provide cross-app security mediation.
+        </p>
+        <p style="margin-top:12px;">
+          Read the full approved &amp; prohibited claim table in the <a href="/spec/">ViWard Mobile I0 Normative Specification</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:var(--text);">ViWard™</strong> — Developed by <strong>VI AI Inc.</strong> (VI AI Labs)
+          <div style="margin-top:6px;">On-Device AI Control Plane &amp; Mobile Harness SDK</div>
+        </div>
+        <div class="footer-links">
+          <a href="https://viward.com">viward.com</a>
+          <a href="/docs/">viward.dev (Docs)</a>
+          <a href="/spec/">viward.org (Spec)</a>
+          <a href="https://viailabs.com" target="_blank" rel="noopener">VI AI Labs</a>
+          <a href="https://vi8.app" target="_blank" rel="noopener">vi8.app</a>
+          <a href="mailto:contact@viailabs.com">contact@viailabs.com</a>
+        </div>
+      </div>
+      <div>© 2026 VI AI Inc. All rights reserved. ViWard™ is a trademark of VI AI Inc.</div>
+    </div>
+  </footer>
+</body>
+</html>
